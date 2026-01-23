@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scienctific Calculator</title>
+</head>
+<style>
+    .buttons{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /*4 buttons per row*/
+        gap: 10px;
+        padding: 20px;
+    }
+
+    input[type="button"]{
+        padding: 15px;
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    /* Make the "=" button span two columns*/
+    input[value="="]{
+        grid-column: span 2;
+        background-color: #4CAF50;
+        color: white ;
+    }
+
+    input[type="text"]{
+        width: 100%;
+    }
+</style>
+<body>
+    <h1>Damz Scientific Calculator</h1>
+
+    <button id="toggleBtn" onclick="toggleAngleMode()">Mode: DEG</button>
+
+   <div class="calculator">
+    <input type="text" id="display" class="display" readonly />
+    <!-- Buttons Part -->
+    <div class="buttons">
+      <input type="button" value="1" onclick="display.value += '1'">
+      <input type="button" value="2" onclick="display.value += '2'">
+      <input type="button" value="3" onclick="display.value += '3'">
+      <input type="button" value="4" onclick="display.value += '4'">
+      <input type="button" value="5" onclick="display.value += '5'">
+      <input type="button" value="6" onclick="display.value += '6'">
+      <input type="button" value="7" onclick="display.value += '7'">
+      <input type="button" value="8" onclick="display.value += '8'">
+      <input type="button" value="9" onclick="display.value += '9'">
+      <input type="button" value="0" onclick="display.value += '0'">
+
+      <input type="button" value="C" onclick="display.value = ''">
+      <input type="button" value="⌫" onclick="backspace()">
+      <input type="button" value="*" onclick="display.value += '*'">
+      <input type="button" value="+" onclick="display.value += '+'">
+      <input type="button" value="-" onclick="display.value += '-'">
+      <input type="button" value="/" onclick="display.value += '/'">
+      <input type="button" value="!" onclick="display.value += '!'">
+      <input type="button" value="." onclick="addDecimal()">
+      <input type="button" value="," onclick="display.value += ','">
+
+      <input type="button" value="%" onclick="display.value += '%'">
+      <input type="button" value="cos&#40;" onclick="display.value += 'cos&#40;'">
+      <input type="button" value="sin&#40;" onclick="display.value += 'sin&#40;'">
+      <input type="button" value="tan&#40;" onclick="display.value += 'tan&#40;'">
+
+      <input type="button" value="e" onclick="display.value += 'e'">
+      <input type="button" value="pi" onclick="display.value += 'pi'">
+      <input type="button" value="^" onclick="display.value += '^&#40;'">
+      <input type="button" value="(" onclick="display.value += '&#40;'">
+      <input type="button" value=")" onclick="display.value += '&#41;'">
+      <input type="button" value="log" onclick="display.value += 'log&#40;'">
+
+      <input type="button" value="sqrt&#40;" onclick="display.value += 'sqrt&#40;'">
+      <input type="button" value="log2&#40;" onclick="display.value += 'log2&#40;'">
+      <input type="button" value="log10&#40;" onclick="display.value += 'log10&#40;'">
+      <input type="button" value="l2e" onclick="display.value += Math.LOG2E">
+      <input type="button" value="l10e" onclick="display.value += Math.LOG10E">
+      <input type="button" value="exp&#40;" onclick="display.value += 'exp&#40;'">
+
+      <input type="button" value="=" onclick="calculate()">
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.js"></script>
+ 
+ <script>
+    const display = document.getElementById("display");
+    let isDegrees = true;
+
+    let angleMode = 'deg';
+    let toggleAngleMode = () => {
+        angleMode = (angleMode === 'deg') ? 'rad'  : 'deg';
+        document.getElementById('toggleBtn').innerText = 'Mode: ' + angleMode.toUpperCase();
+    }
+
+    function backspace(){
+        const display = document.getElementById('display');
+        display.value = display.value.slice(0, -1);
+    }
+
+    function addDecimal(){
+       const display = document.getElementById('display');
+    const currentValue = display.value;
+
+       //Logic: Find the last value number being typed
+       const parts = currentValue.split(/[-+*/()]/);
+       const lastPart = parts[parts.length - 1];
+
+       //Only add a decimal if the last part doesn't have one yet
+       if(!lastPart.includes('.')){
+        display.value += '.';
+       }
+    } 
+
+    // Implementing Math.js function
+    function calculate(){
+        let expression = display.value;
+
+        
+
+        //1. Define the Degree/Radian Logic
+        const factor = isDegrees ? Math.PI / 180 : 1;
+
+
+        //2. Map your buttons to Math.js logic
+        const scope = {
+            sin: (x) => angleMode === 'deg' ? math.sin(math.unit(x, 'deg')) : math.sin(x),
+            cos: (x) => angleMode === 'deg' ? math.cos(math.unit(x, 'deg')) : math.cos(x),
+            tan: (x) => angleMode === 'deg' ? math.tan(math.unit(x, 'deg')) : math.tan(x),
+            log: (x) => Math.log10(x), //Standard log button
+            pi: Math.PI,
+            e: Math.E
+        };
+
+        try{
+            //3. Math.js to evaluate the string
+            const result = math.evaluate(expression, scope);
+
+            //4. Format the result (prevents 0.9999999999)
+            display.value = math.format(result, {precision: 10});
+        }
+        catch(error){
+            display.value = "Error";
+            console.error(error);
+            setTimeout(() => display.value = '', 2000);
+        }
+    }
+  </script>
+</body>
+</html>
