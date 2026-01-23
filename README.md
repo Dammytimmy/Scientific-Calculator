@@ -1,51 +1,61 @@
-# 🧮 Scientific Calculator
+# 🧮 Damz Scientific Calculator
 
-A modern scientific calculator built with HTML, CSS, and JavaScript, featuring DevOps best practices.
+A modern scientific calculator built with HTML, CSS, and JavaScript.
 
-## Features
+## 🌐 Live Demo
 
-- ✅ Basic arithmetic operations
-- ✅ Scientific functions (sin, cos, tan, log, sqrt)
+**Try it now:** [https://damzg.github.io/scientific-calculator/](https://damzg.github.io/scientific-calculator/)
+
+## ✨ Features
+
+- ✅ Basic arithmetic operations (+, -, *, /, %)
+- ✅ Scientific functions (sin, cos, tan, log, sqrt, exp)
 - ✅ Degree/Radian mode toggle
-- ✅ Responsive design
-- ✅ Dockerized
-- ✅ CI/CD with GitHub Actions
-- ✅ Kubernetes ready
+- ✅ Factorial calculations
+- ✅ Mathematical constants (π, e)
+- ✅ Power functions
 
-## Quick Start
+## 🚀 Quick Start
+
+### View Live Version
+Visit: [https://damzg.github.io/scientific-calculator/](https://damzg.github.io/scientific-calculator/)
+
+### Run Locally (Simple)
+Just open `index.html` in your browser!
 
 ### Run with Docker
 ```bash
-docker run -p 8080:80 your-dockerhub-username/scientific-calculator
+# Using Docker
+docker run -d -p 8080:80 your-dockerhub-username/scientific-calculator
+
+# Using Docker Compose
+docker-compose up -d
 ```
 
-### Run with Docker Compose
+Visit: http://localhost:8080
+
+## 🛠️ Technologies
+
+- HTML5, CSS3, JavaScript
+- Math.js library
+- Docker & Docker Compose
+- GitHub Pages (CI/CD)
+
+## 📦 Docker
+
+This project is containerized for easy deployment:
 ```bash
-docker-compose up
+# Build
+docker build -t scientific-calculator .
+
+# Run
+docker run -d -p 8080:80 scientific-calculator
 ```
 
-### Deploy to Kubernetes
-```bash
-kubectl apply -f k8s/deployment.yaml
-```
+## 👨‍💻 Author
 
-## Development
-```bash
-npm install
-npm start
-```
+Built by Damz
 
-Visit: http://localhost:3000
+## 📝 License
 
-## API Endpoints
-
-- `POST /api/calculate` - Evaluate expressions
-- `POST /api/operation/:operation` - Specific operations
-- `GET /health` - Health check
-
-## Tech Stack
-
-- Frontend: HTML, CSS, JavaScript
-- Library: Math.js
-- Backend: Node.js, Express
-- DevOps: Docker, Kubernetes, GitHub Actions
+MIT License
