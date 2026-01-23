@@ -4,7 +4,7 @@ A modern scientific calculator built with HTML, CSS, and JavaScript.
 
 ## 🌐 Live Demo
 
-**Try it now:** [https://damzg.github.io/scientific-calculator/](https://damzg.github.io/scientific-calculator/)
+**Try it now:** [https://damzg.github.io/Scientific-Calculator/](https://damzg.github.io/Scientific-Calculator/)
 
 ## ✨ Features
 
@@ -18,7 +18,7 @@ A modern scientific calculator built with HTML, CSS, and JavaScript.
 ## 🚀 Quick Start
 
 ### View Live Version
-Visit: [https://damzg.github.io/scientific-calculator/](https://damzg.github.io/scientific-calculator/)
+Visit: [https://damzg.github.io/Scientific-Calculator/](https://damzg.github.io/Scientific-Calculator/)
 
 ### Run Locally (Simple)
 Just open `index.html` in your browser!
